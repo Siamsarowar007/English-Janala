@@ -1,77 +1,124 @@
-// console.log("Yooo");
-
-// function loadCategories(){
-//     console.log("catagory is loading");
-//     fetch("https://openapi.programming-hero.com/api/levels/all")
-//     .then((res)=>res.json())
-//     .then((data)=>displayData(data.data));
-// }
-// function displayData(data){
-//     console.log(data);
-    
-// }
-// loadCategories();
 
 
 
 function loadCategories(){
-    console.log("category is loading");
-    // fetch
     fetch("https://openapi.programming-hero.com/api/levels/all")
-    .then((res)=>res.json())
-    .then((data)=>displayData(data.data));
+    .then((res) => res.json())
+    .then((data) => displayData(data.data));
 }
-
-function loadWords(){
-    fetch("https://openapi.programming-hero.com/api/words/all")
-    .then((response)=>response.json())
-    .then((data)=>displayWords(data.data))
-    
-}
-// {
-//     "id": 101,
-//     "level_no": 1,
-//     "lessonName": "Basic Vocabulary"
-// }
 
 function displayData(data){
     const btnContainer = document.getElementById("btn-container");
-    for(let information of data){
-        // console.log(information);
+    data.forEach((information) => {
         const btnDiv = document.createElement("div");
-        btnDiv.innerHTML=`
-        <button class="btn  rounded-l text-[#422AD5] border-[#422AD5] hover-btn
-        "><img src="assets/fa-book-open.png" alt="">Lesson -${information.level_no }</button>
+        btnDiv.innerHTML = `
+            <button class="btn rounded-l text-[#422AD5] border-[#422AD5] hover-btn" data-level="${information.level_no}">
+                <img src="assets/fa-book-open.png" alt=""> Lesson - ${information.level_no}
+            </button>
         `;
         btnContainer.append(btnDiv);
-    }
+    });
+
+    // btn & eventlistener
+    btnContainer.addEventListener('click', function(e){
+        if(e.target.closest('button')){ 
+            const level = e.target.closest('button').dataset.level;
+            console.log('Selected Level:', level);
+            loadWords(level); 
+        }
+    });
 }
 
-// {
-//     "id": 164,
-//     "level": 6,
-//     "word": "Pernicious",
-//     "meaning": "হানিকর",
-//     "pronunciation": "পার্নিশাস"
-// }
 
-const displayWords=(words)=>{
+function loadWords(selectedLevel){
+    fetch("https://openapi.programming-hero.com/api/words/all")
+    .then((response) => response.json())
+    .then((data) => displayWords(data.data, selectedLevel));
+}
+
+const displayWords = (words, selectedLevel) => {
     const wordContainer = document.getElementById("word-container");
+    wordContainer.innerHTML = "";
 
-    // words.forEach(word=>{
-    //     // console.log(word);
-        
-    //     const wordCard = document.crea
-    // })
+    // Filter words 
+    const filteredWords = words.filter(word => word.level == selectedLevel);
 
-    for(let word of words){
-        // console.log(word);
-        const wordCard = document.createElement("div");
-        wordCard.innerHTML=`
-        
-        `
+    if(filteredWords.length === 0){
+        wordContainer.innerHTML = "<p class='text-center'> Opp!!! No words found for this lesson.</p>";
+        return;
     }
+
+    filteredWords.forEach(word => {
+        const dataCard = document.createElement("div");
+        dataCard.classList.add('card-body',  'bg-base-100', 'card-lg', 'text-center','rounded-xl' , 'shadow-sm');
+        dataCard.innerHTML = `
+            <h1 class="card-word-title font-bold text-2xl mb-2">${word.word}</h1>
+            <p class="meaning font-semibold text-sm mb-2">Meaning / Pronunciation</p>
+            <h2 class="translation font-bold text-xl">"${word.meaning} / ${word.pronunciation}"</h2>
+            <div class="controls flex justify-between">
+                <button onclick="handleDetails('${word.id}')" class="info-btn rounded-md p-4 bg-[#1A91FF10] fa-solid fa-circle-info"></button>
+                <button class="audio-btn rounded-md p-4 bg-[#1A91FF10] fa-solid fa-volume-high"></button>
+            </div>
+        `;
+        wordContainer.append(dataCard);
+    });
 };
 
+
+const handleDetails = async (id) => {
+    const response = await fetch(`https://openapi.programming-hero.com/api/word/${id}`);
+    const data = await response.json();
+
+    // modal 
+    const modal = document.getElementById('details_modal');
+    const title = document.getElementById('modal-word-title');
+    const meaning = document.getElementById('modal-meaning');
+    const sentence = document.getElementById('modal-sentence');
+    const synonymsContainer = document.getElementById('modal-synonyms');
+
+    // Clear 
+    synonymsContainer.innerHTML = '';
+
+    // word with mic icon
+    title.innerHTML = `
+      ${data.data.word} 
+      (<span class="text-gray-500">${data.data.pronunciation}</span>)
+      <span id="play-audio" class="cursor-pointer text-xl text-blue-600 hover:text-blue-800 transition" title="Pronounce">
+        🎙️
+      </span>
+    `;
+
+    // meaning & example
+    meaning.innerText = data.data.meaning;
+    sentence.innerText = data.data.sentence;
+
+    // synonyms
+    data.data.synonyms.forEach(synonym => {
+        const span = document.createElement('span');
+        span.innerText = synonym;
+        span.classList = 'px-3 py-1 bg-gray-200 rounded-lg';
+        synonymsContainer.appendChild(span);
+    });
+
+    // pronunciation 
+    const playAudio = document.getElementById('play-audio');
+    playAudio.onclick = () => {
+        const utterance = new SpeechSynthesisUtterance(data.data.word);
+        utterance.lang = 'en-US'; 
+        speechSynthesis.speak(utterance);
+    };
+
+    // Show-modal
+    modal.showModal();
+};
+
+
+
+
+
+
+// call
 loadCategories();
+
+
 loadWords();

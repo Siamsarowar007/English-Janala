@@ -4,11 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>English Janala</title>
-
+    <!-- font cdn -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
+    <!-- icon cdn -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- daisyUI cdn -->
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
@@ -26,7 +28,7 @@
     </style>
 </head>
 <body>
-    <header>
+    <header id="header-section">
         <!-- nav section -->
         <nav class="flex justify-between mx-auto px-20 py-4 bg-slate-100 border-b-2 border-[#C6BDBD] ">
             <div class="flex justify-between items-center">
@@ -50,28 +52,38 @@
     </header>
     <body>
         <!-- banne section -->
-    <section class="banner-section mt-10 mb-30">
+    <section id="banner-section" class="banner-section mt-10 mb-30">
         <div class="mx-20">
             <!-- main grid -->
              <div class="grid grid-cols-2 items-center">
              
                 <!-- left side -->
                 <div class="">
-                    <h1 class="font-bold text-5xl"><span class="text-[#00BCFF]">English</span> <span>is Easy!!</span></h1>
+                    <h1 class="font-bold text-7xl mb-4"><span class="text-[#00BCFF]">English</span> <span>is Easy!!</span></h1>
                     <br>
                     <p class="font-semibold">আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন হন অথবা <br> আপনার দক্ষতা বাড়াতে চান, আমাদের Interactive Lessons আপনাকে নিয়ে <br> যাবে অন্য একটি Level এ</p>
                     <br>
-                    <form  action="">
-                        <label for="">
-                            <input class="w-[320px] rounded-md h-[40px] pl-4 mb-5" type="text" placeholder="Enter your name">
-                        </label>
-                        <br>
-                        <label class="mt-5" for="">
-                            <input class="w-[320px] rounded-md h-[40px] pl-4 mb-5" type="password" placeholder="Enter your Password 123456">
-                        </label>
-                        <br>
-                        <button class="btn rounded-md bg-[#422AD5] text-white">Get Started</button>
-                    </form>
+                    
+                    <form class="space-y-4">
+                      <input id="account-name" 
+                        type="text" 
+                        placeholder="Enter your name" 
+                        class="w-[320px] rounded-md h-[40px] pl-4 mb-5" 
+                      />
+                      <br>
+                      <input id="pin-number" 
+                        type="password" 
+                        placeholder="Enter your Password 123456" 
+                        class="w-[320px] rounded-md h-[40px] pl-4 mb-5" 
+                      />
+                      <br>
+                      <button id="get_start" type="button"
+                        class="btn rounded-md bg-[#422AD5] text-white"
+                      >
+                        Get Started
+                      </button>
+                  </form>
+                                  
                 </div>
                 <!-- right side -->
                 <div class="">
@@ -86,52 +98,60 @@
         <section class="Vocabularies-section mb-20">
             <div class="px-20 mx-auto">
                 <div class="text-center">
-                    <h1 class="font-bold text-4xl"><span class="text-[#00BCFF]">Let's</span> Learn Vocabularies</h1>
+                    <h1 class="font-bold text-5xl"><span class="text-[#00BCFF]">Let's</span> Learn Vocabularies</h1>
                 </div>
                 <!-- dynamic btn -->
                  <div id="btn-container" class="btn-container flex justify-center py-4 gap-5">
-                    <!-- <button class="btn  rounded-l text-[#422AD5] border-[#422AD5]
-                    "><img src="assets/fa-book-open.png" alt="">Lesson -</button> -->
+                    
                  </div>
-                 <!-- words section -->
-                 <section id="word-container">
-                    <div class="word-card">
-                        <!-- <div class="card-content">
-                            <h1 class="word">Eager</h1>
-                            <h5 class="meaning">Meaning / Pronunciation</h5>
-                            <p class="translation">"আগ্রহী / ইগার"</p>
-                        </div>
-                        <div class="controls">
-                            <button class="info-button"></button> -->
-                            <!-- <button class="info-button">i</button> -->
-                            <!-- <button class="audio-button">&#x1F50A;</button>
-                        </div>
-                    </div> -->
+                 <!-- words section --> 
+                 <!-- <section id="my_cards"> -->
+                  <section id="word-container" class="grid grid-cols-3 rounded-xl gap-6 py-8 px-8 bg-gray-200">
+                        <!-- cards -->
 
-                    <!-- <div>
-                        <div class="">
-                            <h1 class="font-bold text-2xl mb-2 ">Eager</h1>
-                            <h5 class="font-semibold text-sm mb-2">Meaning/Pronounciation</h5>
-                            <p class="font-bold text-xl">"আগ্রহী / ইগার"</p>
-                        </div>
-                        <div>
+                      <!-- <div class="card-body w-96 bg-base-100 card-lg text-center shadow-sm my-6">
+                            <h1 class="card-word-title font-bold text-2xl mb-2">Eager</h1>
+                            <p class="meaning font-semibold text-sm mb-2">Meaning / Pronunciation</p>
+                            <h2 class="translation font-bold text-xl">"আগ্রহী / ইগার"</h2>
 
-                        </div>
-                    </div> -->
+                         <div class="controls flex justify-between">
+                            <button class="info-btn rounded-md p-4 bg-[#1A91FF10] fa-solid fa-circle-info"></button>
+                            <button class="audio-btn rounded-md p-4 bg-[#1A91FF10] fa-solid fa-volume-high"></button>
+                         </div>
+                          
+                      </div> -->
+        
                  </section>
-                 <!-- lession -->
-                  <div class="bg-[#F8F8F8] text-center rounded-xl py-8">
-                    <p class="text-sm mb-2 mt-6">আপনি এখনো কোন Lesson Select করেন নি</p>
-                    <h1 class="font-bold text-3xl mb-6">একটি Lesson Select করুন।</h1>
-    
+                 <!-- modal show -->
+                 <dialog id="details_modal" class="modal">
+                  <div class="modal-box rounded-2xl p-6 shadow-lg">
+                    <h3 id="modal-word-title" class="font-bold text-2xl mb-4"></h3>
+                
+                    <p class="font-semibold text-lg">Meaning</p>
+                    <p id="modal-meaning" class="mb-4 text-gray-700"></p>
+                
+                    <p class="font-semibold text-lg">Example</p>
+                    <p id="modal-sentence" class="mb-4 text-gray-700"></p>
+                
+                    <p class="font-semibold text-lg">সহায়ক শব্দ গুলো</p>
+                    <div id="modal-synonyms" class="flex flex-wrap gap-2 mb-4"></div>
+                
+                    <form method="dialog" class="">
+                      <button class="btn bg-indigo-600 text-white px-4 py-2 rounded-lg">Complete Learning</button>
+                    </form>
                   </div>
+                </dialog>
+                
+                
+                
     
             </div>
           </section>
           <!-- ancrodian section -->
-          <section class="ancrodian-section mb-20">
+
+          <section id="frequently-section" class="ancrodian-section mb-20">
         <div class="px-20 mx-auto">
-            <h1 class="text-center font-bold text-3xl mb-10"><span class="text-[#00BCFF]">Frequently</span> Asked Questions</h1>
+            <h1 class="text-center font-bold text-5xl mb-10"><span class="text-[#00BCFF]">Frequently</span> Asked Questions</h1>
             <div class="my-acrodian">
 
                 <div class="collapse collapse-plus bg-[#F8F8F8] border border-base-300 mb-5">
@@ -193,8 +213,9 @@
                 </div>
             </section>
     </footer>
-
-
+    <!-- script js -->
+    <script src="script/block.js"></script>
     <script src="script/index.js"></script>
+    <!-- <script src="script/j.js"></script> -->
 </body>
 </html>
