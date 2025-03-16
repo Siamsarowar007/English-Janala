@@ -1,4 +1,5 @@
     // BLOCK ITEMS
+    // nav bar 
 let header = document.querySelector('#header-section')
     header.style.display = 'none';
 
@@ -15,17 +16,17 @@ document.querySelector('#get_start')
         let header = document.querySelector('header');
 
         if (accountName === '') {  
-            alert('Please Tell Use Your Name First');  
+            alert('Please Tell use your name first');  
             return;
         }
 
         if (isNaN(convertNumber)) {
-            alert('Get Your Login Code');  
+            alert('Get your login code');  
             return;
         }
 
         if (convertNumber != 123456) {  
-            alert('Oops..! Your Password Is ');  
+            alert('Oops..!your password is incorrect');  
             return;
         } 
     

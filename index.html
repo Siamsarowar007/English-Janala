@@ -19,12 +19,13 @@
     background-color: #422AD5;
     color: white;
   }
-    /* font */
-  .hind-siliguri {
-  font-family: "Hind Siliguri", sans-serif;
-  /* font-weight: 400;
-  font-style: normal; */
+  .active-btn {
+    background-color: #422AD5;
+    color: white;
+    border: 2px solid #422AD5;
 }
+    /* font */
+ 
     </style>
 </head>
 <body>
@@ -43,15 +44,15 @@
             </div> -->
             <div class="gap-x-5">
                    
-                <button class="btn rounded-l text-[#422AD5] border-[#422AD5] hover-btn"> <img src="assets/fa-circle-question.png" alt="">FAQ</button>&nbsp;
-                <button class="btn rounded-l text-[#422AD5] border-[#422AD5] hover-btn"><img src="assets/fa-book-open.png" alt="">Learn</button> &nbsp;
-                <button class="btn rounded-l text-[#422AD5] border-[#422AD5]
+                <button id="faq-btn" class="btn rounded-l text-[#422AD5] border-[#422AD5] hover-btn"> <img src="assets/fa-circle-question.png" alt="">FAQ</button>&nbsp;
+                <button id="learn-btn" class="btn rounded-l text-[#422AD5] border-[#422AD5] hover-btn"><img src="assets/fa-book-open.png" alt="">Learn</button> &nbsp;
+                <button in="logout-btn" class="btn rounded-l text-[#422AD5] border-[#422AD5]
                 hover-btn"><img src="assets/fa-arrow-right-from-bracket.png" alt="">Logout</button>
             </div>
         </nav>
     </header>
     <body>
-        <!-- banne section -->
+        <!-- banner section -->
     <section id="banner-section" class="banner-section mt-10 mb-30">
         <div class="mx-20">
             <!-- main grid -->
@@ -95,17 +96,22 @@
     </section>
 
         <!-- lesson section -->
-        <section class="Vocabularies-section mb-20">
+        <section id="lesson-section" class="Vocabularies-section mb-20">
             <div class="px-20 mx-auto">
-                <div class="text-center">
+                <div class="text-center my-10">
                     <h1 class="font-bold text-5xl"><span class="text-[#00BCFF]">Let's</span> Learn Vocabularies</h1>
                 </div>
                 <!-- dynamic btn -->
-                 <div id="btn-container" class="btn-container flex justify-center py-4 gap-5">
+                 <div id="btn-container" class="btn-container flex justify-center py-8 gap-5">
                     
                  </div>
+                  <!-- No lesson div -->
+                 <!-- <div class="col-span-full flex flex-col justify-center items-center text-center bg-[#F8F8F8] rounded-xl py-10">
+                    <img class="m-4" src="assets/alert-error.png" alt="">
+                    <p class="text-sm mb-2">এই Lesson এ এখনো কোন Vocabulary যুক্ত করা হয়নি।</p>
+                    <h1 class="text-4xl font-bold">নেক্সট Lesson এ যান</h1>
+                 </div> -->
                  <!-- words section --> 
-                 <!-- <section id="my_cards"> -->
                   <section id="word-container" class="grid grid-cols-3 rounded-xl gap-6 py-8 px-8 bg-gray-200">
                         <!-- cards -->
 
@@ -141,17 +147,14 @@
                     </form>
                   </div>
                 </dialog>
-                
-                
-                
-    
             </div>
           </section>
+
           <!-- ancrodian section -->
 
-          <section id="frequently-section" class="ancrodian-section mb-20">
+          <section id="frequently-section" class="ancrodian-section mb-20 my-40">
         <div class="px-20 mx-auto">
-            <h1 class="text-center font-bold text-5xl mb-10"><span class="text-[#00BCFF]">Frequently</span> Asked Questions</h1>
+            <h1 class="text-center font-bold text-5xl mb-20"><span class="text-[#00BCFF]">Frequently</span> Asked Questions</h1>
             <div class="my-acrodian">
 
                 <div class="collapse collapse-plus bg-[#F8F8F8] border border-base-300 mb-5">
@@ -216,6 +219,10 @@
     <!-- script js -->
     <script src="script/block.js"></script>
     <script src="script/index.js"></script>
-    <!-- <script src="script/j.js"></script> -->
+    <!-- <script src="script/ds.js"></script> -->
+     <!-- <script src="script/hlw.js"></script> -->
+     <script src="script/scroll.js"></script>
+     <!-- <script src="script/test.js"></script> -->
+
 </body>
 </html>
