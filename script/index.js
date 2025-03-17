@@ -116,7 +116,7 @@ const handleDetails = async (id) => {
     } else {
         // null text
         const helloMessage = document.createElement('span');
-        helloMessage.innerText = '"অর্থ নেই / অবানডান্ট "';
+        helloMessage.innerText = 'অর্থ নেই';
         helloMessage.classList = 'px-3 py-1 bg-gray-200 rounded-lg';
         synonymsContainer.appendChild(helloMessage);
     }
