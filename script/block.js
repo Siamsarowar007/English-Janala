@@ -1,6 +1,5 @@
     // BLOCK ITEMS
-    
-    // nav bar 
+ 
 let header = document.querySelector('#header-section')
     header.style.display = 'none';
 
@@ -31,7 +30,7 @@ document.querySelector('#get_start')
             alert('Get your login code');  
             return;
         }
-
+        // successful & error 
         if (convertNumber === 123456) {  
             Swal.fire({
                 title: "অভিনন্দন!",

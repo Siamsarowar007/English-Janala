@@ -1,15 +1,12 @@
-// load all categories
 
+// loadall categories
 function loadCategories() {
     fetch("https://openapi.programming-hero.com/api/levels/all")
         .then((res) => res.json())
         .then((data) => displayData(data.data));
 }
 
-
-// display category 
-
-
+// category btn
 function displayData(data) {
     const btnContainer = document.getElementById("btn-container");
     btnContainer.innerHTML = ""; 
@@ -24,7 +21,7 @@ function displayData(data) {
         btnContainer.append(btnDiv);
     });
 
-    // handle click btn
+    // handle btn & spinner
     btnContainer.addEventListener('click', function (e) {
         const clickedBtn = e.target.closest('button');
         if (clickedBtn) {
@@ -34,7 +31,10 @@ function displayData(data) {
             allButtons.forEach(btn => btn.classList.remove('active-btn'));
             clickedBtn.classList.add('active-btn');
 
+            // show spinner
+            showSpinner();
 
+            // load words
             loadWords(level);
         }
     });
@@ -44,10 +44,16 @@ function displayData(data) {
 function loadWords(selectedLevel) {
     fetch("https://openapi.programming-hero.com/api/words/all")
         .then((response) => response.json())
-        .then((data) => displayWords(data.data, selectedLevel));
+        .then((data) => {
+            
+            setTimeout(() => {
+                displayWords(data.data, selectedLevel);
+                hideSpinner();
+            }, 100);
+        });
 }
 
-// display Cards
+// display cards
 const displayWords = (words, selectedLevel) => {
     const wordContainer = document.getElementById("word-container");
     wordContainer.innerHTML = "";
@@ -66,7 +72,7 @@ const displayWords = (words, selectedLevel) => {
 
     filteredWords.forEach(word => {
         const dataCard = document.createElement("div");
-        dataCard.classList.add('card-body', 'bg-base-100', 'card-lg', 'text-center' , 'rounded-xl', 'shadow-sm','hover-card');
+        dataCard.classList.add('card-body', 'bg-base-100', 'card-lg', 'text-center', 'rounded-xl', 'shadow-sm', 'hover-card');
         dataCard.innerHTML = `
             <h1 class="card-word-title font-bold text-2xl mb-2">${word.word}</h1>
             <p class="meaning font-semibold text-sm mb-2">Meaning / Pronunciation</p>
@@ -80,8 +86,7 @@ const displayWords = (words, selectedLevel) => {
     });
 };
 
-
-// handle modal
+// handle details
 const handleDetails = async (id) => {
     const response = await fetch(`https://openapi.programming-hero.com/api/word/${id}`);
     const data = await response.json();
@@ -95,17 +100,16 @@ const handleDetails = async (id) => {
     // clear data
     synonymsContainer.innerHTML = '';
 
-    //  modal
+    // modal data
     title.innerHTML = `
         ${data.data.word} 
         (<span class="text-gray-500">${data.data.pronunciation}</span>)
         <span id="play-audio" class="cursor-pointer text-xl text-blue-600 hover:text-blue-800 transition" title="Pronounce">🎙️</span>
     `;
-    meaning.innerText = data.data.meaning;
+    meaning.innerText = data.data.meaning ? data.data.meaning : 'খুঁজে পাওয়া যাচ্ছে না';
     sentence.innerText = data.data.sentence;
 
-    meaning.innerText = data.data.meaning ? data.data.meaning : 'খুঁজে পাওয়া যাচ্ছে না';
-    
+    // synonyms
     if (data.data.synonyms && data.data.synonyms.length > 0) {
         data.data.synonyms.forEach(synonym => {
             const span = document.createElement('span');
@@ -114,37 +118,33 @@ const handleDetails = async (id) => {
             synonymsContainer.appendChild(span);
         });
     } else {
-        // null text
-        const helloMessage = document.createElement('span');
-        helloMessage.innerText = 'অর্থ নেই';
-        helloMessage.classList = 'px-3 py-1 bg-gray-200 rounded-lg';
-        synonymsContainer.appendChild(helloMessage);
+        const noSynonym = document.createElement('span');
+        noSynonym.innerText = 'অর্থ নেই';
+        noSynonym.classList = 'px-3 py-1 bg-gray-200 rounded-lg';
+        synonymsContainer.appendChild(noSynonym);
     }
-
-    // pronunciation
-    const playAudio = document.getElementById('play-audio');
-    playAudio.onclick = () => {
-        const utterance = new SpeechSynthesisUtterance(data.data.word);
-        utterance.lang = 'en-US';
-        speechSynthesis.speak(utterance);
-    };
-
-    // Modal
+    
+    // show modal
     modal.showModal();
-    };
+};
 
+// audio pro
+const playAudio = (word) => {
+    const utterance = new SpeechSynthesisUtterance(word);
+    utterance.lang = 'en-US';
+    speechSynthesis.speak(utterance);
+};
 
-    // audio
-    const playAudio = (word) => {
-        const utterance = new SpeechSynthesisUtterance(word);
-        utterance.lang = 'en-US';
-        speechSynthesis.speak(utterance);
-    };
+// spinner show
+const showSpinner = () => {
+    document.getElementById('spinner').classList.remove('hidden');
+};
 
-    //call
-    loadCategories();
+// spinner hide
 
-    //  loader show/hide 
+const hideSpinner = () => {
+    document.getElementById('spinner').classList.add('hidden');
+};
 
-
-
+// call
+loadCategories();

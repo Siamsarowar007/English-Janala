@@ -1,3 +1,4 @@
+// faq scroll section
 document.addEventListener('DOMContentLoaded', function () {
     console.log('Scroll JS Loaded'); 
 
@@ -16,7 +17,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 });
 
-// learn section
+// learn scroll section
 
 document.addEventListener('DOMContentLoaded', function () {
     console.log('Scroll JS Loaded'); 
