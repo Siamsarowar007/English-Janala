@@ -1,7 +1,14 @@
     // BLOCK ITEMS
+    
     // nav bar 
 let header = document.querySelector('#header-section')
     header.style.display = 'none';
+
+let lesson = document.querySelector('#lesson-section')
+    lesson.style.display = 'none';
+
+let frequently = document.querySelector('#frequently-section')
+    frequently.style.display = 'none';
 
 
 document.querySelector('#get_start')
@@ -25,11 +32,19 @@ document.querySelector('#get_start')
             return;
         }
 
-        if (convertNumber != 123456) {  
+        if (convertNumber === 123456) {  
+            Swal.fire({
+                title: "অভিনন্দন!",
+                text: " চলুন, আজ নতুন কিছু জানার আনন্দে পথচলা শুরু করি!",
+                icon: "success"
+              });
+        } else {  
             alert('Oops..!your password is incorrect');  
             return;
-        } 
+        }
     
         header.style.display = 'block';  
+        lesson.style.display = 'block';
+        frequently.style.display = 'block';  
         bannerSection.style.display = 'none';  
     });

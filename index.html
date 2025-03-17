@@ -7,46 +7,54 @@
     <!-- font cdn -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
     <!-- icon cdn -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <!-- daisyUI cdn -->
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <style>
       .hover-btn:hover {
     background-color: #422AD5;
     color: white;
   }
+ 
+      .hover-card:hover {
+    background-color: #fafff0;
+    
+  }
   .active-btn {
     background-color: #422AD5;
     color: white;
     border: 2px solid #422AD5;
-}
+  }
+
     /* font */
- 
+    .poppins {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  }
+
     </style>
 </head>
-<body>
+<body class="poppins">
     <header id="header-section">
         <!-- nav section -->
-        <nav class="flex justify-between mx-auto px-20 py-4 bg-slate-100 border-b-2 border-[#C6BDBD] ">
+        <nav class="flex justify-between mx-auto px-20 py-4 bg-slate-100 border-b-2 border-[#C6BDBD] 
+        fixed top-0 left-0 right-0 z-50">
             <div class="flex justify-between items-center">
                 <h1 class="font-bold text-xl">English</h1>
                 <img class="w-[40px]" src="assets/logo.png" alt="">
                 <h1 class="font-bold text-l">জানালা</h1>
             </div>
-            <!-- <div class="">
-                <button class="btn bg-white text-[#422AD5]">FAQ</button>
-                <button class="btn bg-white text-[#422AD5]">Learn</button>
-                <button class="btn bg-white text-[#422AD5]">Logout</button>
-            </div> -->
+              <!-- nav right btn section -->
             <div class="gap-x-5">
-                   
-                <button id="faq-btn" class="btn rounded-l text-[#422AD5] border-[#422AD5] hover-btn"> <img src="assets/fa-circle-question.png" alt="">FAQ</button>&nbsp;
-                <button id="learn-btn" class="btn rounded-l text-[#422AD5] border-[#422AD5] hover-btn"><img src="assets/fa-book-open.png" alt="">Learn</button> &nbsp;
-                <button in="logout-btn" class="btn rounded-l text-[#422AD5] border-[#422AD5]
+                <button id="faq-btn" class="btn btn-sm rounded-l text-[#422AD5] border-[#422AD5] hover-btn"> <img src="assets/fa-circle-question.png" alt="">FAQ</button>&nbsp;
+                <button id="learn-btn" class="btn btn-sm rounded-l text-[#422AD5] border-[#422AD5] hover-btn"><img src="assets/fa-book-open.png" alt="">Learn</button> &nbsp;
+                <button id="logout-btn" class="btn btn-sm rounded-l text-[#422AD5] border-[#422AD5]
                 hover-btn"><img src="assets/fa-arrow-right-from-bracket.png" alt="">Logout</button>
             </div>
         </nav>
@@ -94,9 +102,9 @@
 
         </div>
     </section>
-
+          
         <!-- lesson section -->
-        <section id="lesson-section" class="Vocabularies-section mb-20">
+        <section id="lesson-section" class="Vocabularies-section mt-30 mb-20">
             <div class="px-20 mx-auto">
                 <div class="text-center my-10">
                     <h1 class="font-bold text-5xl"><span class="text-[#00BCFF]">Let's</span> Learn Vocabularies</h1>
@@ -105,30 +113,21 @@
                  <div id="btn-container" class="btn-container flex justify-center py-8 gap-5">
                     
                  </div>
-                  <!-- No lesson div -->
-                 <!-- <div class="col-span-full flex flex-col justify-center items-center text-center bg-[#F8F8F8] rounded-xl py-10">
-                    <img class="m-4" src="assets/alert-error.png" alt="">
-                    <p class="text-sm mb-2">এই Lesson এ এখনো কোন Vocabulary যুক্ত করা হয়নি।</p>
-                    <h1 class="text-4xl font-bold">নেক্সট Lesson এ যান</h1>
-                 </div> -->
+                 <!-- spinner -->
+
+
                  <!-- words section --> 
                   <section id="word-container" class="grid grid-cols-3 rounded-xl gap-6 py-8 px-8 bg-gray-200">
-                        <!-- cards -->
-
-                      <!-- <div class="card-body w-96 bg-base-100 card-lg text-center shadow-sm my-6">
-                            <h1 class="card-word-title font-bold text-2xl mb-2">Eager</h1>
-                            <p class="meaning font-semibold text-sm mb-2">Meaning / Pronunciation</p>
-                            <h2 class="translation font-bold text-xl">"আগ্রহী / ইগার"</h2>
-
-                         <div class="controls flex justify-between">
-                            <button class="info-btn rounded-md p-4 bg-[#1A91FF10] fa-solid fa-circle-info"></button>
-                            <button class="audio-btn rounded-md p-4 bg-[#1A91FF10] fa-solid fa-volume-high"></button>
-                         </div>
-                          
-                      </div> -->
+                     
+                       <!-- Lesson Select -->
+                      <div class="col-span-full flex flex-col justify-center items-center text-center  rounded-xl py-10">
+                        <p class="text-sm mb-2">আপনি এখনো কোন Lesson Select করেন নি।</p>
+                        <h1 class="text-4xl font-bold">একটি Lesson Select করুন।</h1>
+                     </div>
         
                  </section>
-                 <!-- modal show -->
+
+                 <!-- modal shows -->
                  <dialog id="details_modal" class="modal">
                   <div class="modal-box rounded-2xl p-6 shadow-lg">
                     <h3 id="modal-word-title" class="font-bold text-2xl mb-4"></h3>
@@ -192,37 +191,35 @@
         </div>
        </section>
     </body>
-    <footer>
+    <footer class="poppins">
                <!-- footer section -->
-               <section class="mb-10">
-                <div class="flex justify-between px-20">
-                        <!-- left side -->
-                        <div>
-                            <p class="flex items-center font-bold text-l"><span class="text-xl">English</span> &nbsp; <img src="assets/logo.png" alt="">&nbsp;  জানালা</p>
-                            <br>
-                            <p class="font-bold mb-1">ইংরেজি শিখুন সহজে</p>
-                            <p>Providing ED-Tech Applications since 2025</p>
-                        </div>
-                        <!-- right side -->
-                        <div class="">
-                            <p class="text-xl pb-4">Follow us</p>
-                            <div class="flex gap-4 pr-4">
-                                <img src="assets/fb-thumb.png" alt="">
-                                <img src="assets/youtube-thumb.png" alt="">
-                                <img src="assets/instagram-thumb.png" alt="">
-                            </div>
-                        </div>
-                    
-                </div>
-            </section>
+       <section class="mb-10">
+          <div class="flex justify-between pt-6 px-20 border-t-2 border-[#C6BDBD]">
+            <!-- left side -->
+            <div>
+              <p class="flex items-center font-bold text-l"><span class="text-xl">English</span> &nbsp; <img src="assets/logo.png" alt="">&nbsp;  জানালা</p>
+              <br>
+              <p class="font-bold mb-2">ইংরেজি শিখুন সহজে</p>
+              <p class="fort-sm">Providing ED-Tech Applications since 2025</p>
+          </div>
+               <!-- right side -->
+              <div class="">
+                <p class="text-xl pb-4">Follow us</p>
+                <div class="flex gap-4 pr-4">
+                    <img src="assets/fb-thumb.png" alt="">
+                    <img src="assets/youtube-thumb.png" alt="">
+                    <img src="assets/instagram-thumb.png" alt="">
+                </div> 
+              </div>    
+          </div>
+      </section>
     </footer>
+
     <!-- script js -->
     <script src="script/block.js"></script>
     <script src="script/index.js"></script>
-    <!-- <script src="script/ds.js"></script> -->
-     <!-- <script src="script/hlw.js"></script> -->
-     <script src="script/scroll.js"></script>
-     <!-- <script src="script/test.js"></script> -->
+    <script src="script/scroll.js"></script>
+    
 
 </body>
 </html>

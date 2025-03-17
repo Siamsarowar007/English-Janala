@@ -1,11 +1,15 @@
-// Load All Categories
+// load all categories
+
 function loadCategories() {
     fetch("https://openapi.programming-hero.com/api/levels/all")
         .then((res) => res.json())
         .then((data) => displayData(data.data));
 }
 
-// Display Category 
+
+// display category 
+
+
 function displayData(data) {
     const btnContainer = document.getElementById("btn-container");
     btnContainer.innerHTML = ""; 
@@ -20,7 +24,7 @@ function displayData(data) {
         btnContainer.append(btnDiv);
     });
 
-    // Handle click btn
+    // handle click btn
     btnContainer.addEventListener('click', function (e) {
         const clickedBtn = e.target.closest('button');
         if (clickedBtn) {
@@ -30,24 +34,23 @@ function displayData(data) {
             allButtons.forEach(btn => btn.classList.remove('active-btn'));
             clickedBtn.classList.add('active-btn');
 
-            // Load words
+
             loadWords(level);
         }
     });
 }
 
-// Load Words
+// load words
 function loadWords(selectedLevel) {
     fetch("https://openapi.programming-hero.com/api/words/all")
         .then((response) => response.json())
         .then((data) => displayWords(data.data, selectedLevel));
 }
 
-// Display Words in Cards
+// display Cards
 const displayWords = (words, selectedLevel) => {
     const wordContainer = document.getElementById("word-container");
     wordContainer.innerHTML = "";
-
     const filteredWords = words.filter(word => word.level == selectedLevel);
 
     if (filteredWords.length === 0) {
@@ -63,7 +66,7 @@ const displayWords = (words, selectedLevel) => {
 
     filteredWords.forEach(word => {
         const dataCard = document.createElement("div");
-        dataCard.classList.add('card-body', 'bg-base-100', 'card-lg', 'text-center', 'rounded-xl', 'shadow-sm');
+        dataCard.classList.add('card-body', 'bg-base-100', 'card-lg', 'text-center' , 'rounded-xl', 'shadow-sm','hover-card');
         dataCard.innerHTML = `
             <h1 class="card-word-title font-bold text-2xl mb-2">${word.word}</h1>
             <p class="meaning font-semibold text-sm mb-2">Meaning / Pronunciation</p>
@@ -77,8 +80,8 @@ const displayWords = (words, selectedLevel) => {
     });
 };
 
-// Handle Modal
-// Handle Modal
+
+// handle modal
 const handleDetails = async (id) => {
     const response = await fetch(`https://openapi.programming-hero.com/api/word/${id}`);
     const data = await response.json();
@@ -89,7 +92,7 @@ const handleDetails = async (id) => {
     const sentence = document.getElementById('modal-sentence');
     const synonymsContainer = document.getElementById('modal-synonyms');
 
-    // Clear data
+    // clear data
     synonymsContainer.innerHTML = '';
 
     //  modal
@@ -101,7 +104,8 @@ const handleDetails = async (id) => {
     meaning.innerText = data.data.meaning;
     sentence.innerText = data.data.sentence;
 
-    // Check if synonyms exist, else show 'hello'
+    meaning.innerText = data.data.meaning ? data.data.meaning : 'খুঁজে পাওয়া যাচ্ছে না';
+    
     if (data.data.synonyms && data.data.synonyms.length > 0) {
         data.data.synonyms.forEach(synonym => {
             const span = document.createElement('span');
@@ -110,14 +114,14 @@ const handleDetails = async (id) => {
             synonymsContainer.appendChild(span);
         });
     } else {
-        // Show null text
+        // null text
         const helloMessage = document.createElement('span');
-        helloMessage.innerText = '"আর্থ নেই / অবানডান্ট "';
+        helloMessage.innerText = '"অর্থ নেই / অবানডান্ট "';
         helloMessage.classList = 'px-3 py-1 bg-gray-200 rounded-lg';
         synonymsContainer.appendChild(helloMessage);
     }
 
-    // Pronunciation
+    // pronunciation
     const playAudio = document.getElementById('play-audio');
     playAudio.onclick = () => {
         const utterance = new SpeechSynthesisUtterance(data.data.word);
@@ -125,18 +129,22 @@ const handleDetails = async (id) => {
         speechSynthesis.speak(utterance);
     };
 
-    // Show Modal
+    // Modal
     modal.showModal();
-};
+    };
 
 
-// Audio Play
-const playAudio = (word) => {
-    const utterance = new SpeechSynthesisUtterance(word);
-    utterance.lang = 'en-US';
-    speechSynthesis.speak(utterance);
-};
+    // audio
+    const playAudio = (word) => {
+        const utterance = new SpeechSynthesisUtterance(word);
+        utterance.lang = 'en-US';
+        speechSynthesis.speak(utterance);
+    };
 
-//call
-loadCategories();
+    //call
+    loadCategories();
+
+    //  loader show/hide 
+
+
 
